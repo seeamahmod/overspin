@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEve
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import logoMark from "../assets/svg/logo-mark.svg";
 import wordmark from "../assets/svg/wordmark.svg";
-import { img, nav, site } from "../data/site";
+import { coaches, img, nav, site } from "../data/site";
 import { finePointer, finishIntro, gsap, prefersReducedMotion, ScrollTrigger, useLenis, useScrollFx } from "../lib/motion";
 import { Button, Eyebrow, IconButton, TLink, TransitionContext } from "./ui";
 import { InstagramGlyph32, MenuOutline18, TiktokGlyph32, XmarkOutline18, XTwitterGlyph32, YoutubeGlyph32 } from "./icons";
@@ -461,7 +461,10 @@ export function Layout() {
   useScrollFx(rootRef, pathname);
 
   useEffect(() => {
-    document.title = titles[pathname] ?? (pathname.startsWith("/journal/") ? "Journal — Overspin Valencia" : "Overspin");
+    const coach = coaches.find((c) => pathname === `/coaches/${c.slug}`);
+    document.title =
+      titles[pathname] ??
+      (coach ? `${coach.name}, ${coach.title} — Overspin Valencia` : pathname.startsWith("/journal/") ? "Journal — Overspin Valencia" : "Overspin");
   }, [pathname]);
 
   const go = useCallback(

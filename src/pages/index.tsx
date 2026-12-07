@@ -128,7 +128,7 @@ export function ProgramsPage() {
 /* ------------------------------------------------------------------ */
 
 export function CoachesPage() {
-  const team = [{ name: "Inés Marlow", role: "Head of Performance · former WTA top 150", image: img.ines, bio: "Leads the high-performance squad and a handful of private adult students.", langs: "ES · EN · IT" }, ...coaches];
+  const team = coaches;
   return (
     <>
       <PageHero
@@ -136,7 +136,7 @@ export function CoachesPage() {
         title="Former tour players,"
         accent="full-time coaches"
         intro="Every Overspin coach is RPT or PTR certified, filmed and reviewed every term, and coaches in at least two languages."
-        image={coaches[2].image}
+        image={coaches[3].image}
         position="50% 30%"
       >
         <Button to="/book">Book a private lesson</Button>
@@ -156,7 +156,7 @@ export function CoachesPage() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-stagger="0.1">
             {team.map((c) => (
-              <article key={c.name} className="group flex flex-col gap-5" data-cursor="Book">
+              <TLink key={c.slug} to={`/coaches/${c.slug}`} className="group flex flex-col gap-5" data-cursor="Profile">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
                   <img src={c.image} alt={`Portrait of ${c.name}`} loading="lazy" decoding="async" className="zoom-img size-full object-cover object-top" />
                   <span className="absolute top-4 right-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink">{c.langs}</span>
@@ -166,7 +166,7 @@ export function CoachesPage() {
                   <p className="text-sm leading-5 font-semibold text-forest">{c.role}</p>
                   <p className="leading-[26px] text-muted">{c.bio}</p>
                 </div>
-              </article>
+              </TLink>
             ))}
           </div>
         </div>

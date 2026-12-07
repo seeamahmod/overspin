@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { SmoothScroll } from "./lib/motion";
 import { ArticlePage, BookPage, CoachesPage, CourtsPage, Home, JournalPage, MembershipPage, NotFound, ProgramsPage } from "./pages";
+import { CoachProfile } from "./pages/CoachProfile";
 import "./styles.css";
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/programs", element: <ProgramsPage /> },
       { path: "/coaches", element: <CoachesPage /> },
+      { path: "/coaches/:slug", element: <CoachProfile /> },
       { path: "/courts", element: <CourtsPage /> },
       { path: "/membership", element: <MembershipPage /> },
       { path: "/journal", element: <JournalPage /> },

@@ -42,15 +42,20 @@ export function CoachSpotlight() {
             </div>
           ))}
         </div>
+        <div data-reveal data-delay="0.16">
+          <Button to="/coaches/ines-marlow" variant="dark">
+            View full profile
+          </Button>
+        </div>
       </div>
 
       {/* [parallax 0.88] Portrait — Inés Marlow */}
       <div
-        className="relative flex h-[560px] flex-col justify-end overflow-hidden rounded-[24px] p-5 sm:h-[640px] lg:w-[420px] lg:shrink-0 desk:w-[480px]"
-        data-parallax-img="0.88"
+        className="relative mx-auto flex aspect-[3/4] w-full max-w-[480px] flex-col justify-end overflow-hidden rounded-[24px] p-5 lg:mx-0 lg:aspect-auto lg:h-[640px] lg:w-[420px] lg:max-w-none lg:shrink-0 desk:w-[480px]"
+        data-parallax-img="0.95"
         data-clip
       >
-        <img src={img.ines} alt="Inés Marlow on court holding a racket" loading="lazy" decoding="async" className="absolute inset-x-0 w-full object-cover object-top" data-parallax-target />
+        <img src={img.ines} alt="Inés Marlow on court holding a racket" loading="lazy" decoding="async" className="absolute inset-x-0 w-full object-cover object-[50%_25%]" data-parallax-target />
         {/* [parallax 1.1] Availability chip */}
         <div className="relative flex items-center gap-2.5 self-start rounded-full bg-white py-2.5 pr-4 pl-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.2)]" data-parallax="1.1">
           <span className="flex size-7 items-center justify-center rounded-full bg-lime text-ink">
@@ -75,10 +80,10 @@ export function CoachRail() {
       </div>
       {/* [horizontal-scroll] Coach cards */}
       <div ref={rail.ref} className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto" data-stagger="0.1">
-        {coaches.map((c) => (
+        {coaches.filter((c) => c.slug !== "ines-marlow").map((c) => (
           <TLink
-            key={c.name}
-            to="/coaches"
+            key={c.slug}
+            to={`/coaches/${c.slug}`}
             className="group flex w-[88%] shrink-0 snap-start items-center gap-4 rounded-[20px] bg-sand p-4 transition-colors duration-500 hover:bg-line sm:w-[420px] lg:w-[calc((100%-48px)/3)]"
           >
             <span className="size-[88px] shrink-0 overflow-hidden rounded-2xl">
