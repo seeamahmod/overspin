@@ -51,7 +51,7 @@ export function CoachProfile() {
               ))}
             </ul>
             <div className="flex flex-wrap gap-3" data-reveal data-delay="0.35">
-              <Button to="/book">Book a lesson with {c.first}</Button>
+              <Button to={`/book?coach=${c.slug}`}>Book a lesson with {c.first}</Button>
               <Button href={site.phoneHref} variant="ghost">
                 Call the club
               </Button>
@@ -233,7 +233,7 @@ export function CoachProfile() {
             </article>
           </div>
           <div className="flex flex-wrap items-center gap-4" data-reveal>
-            <Button to="/book" variant="dark">
+            <Button to={`/book?coach=${c.slug}`} variant="dark">
               Book a lesson with {c.first}
             </Button>
             <span className="text-muted">Your first 30-minute assessment is free.</span>

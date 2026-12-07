@@ -220,7 +220,7 @@ export function Plans() {
                     </li>
                   ))}
                 </ul>
-                <Button to="/membership" variant={f ? "primary" : "dark"} className="self-start">
+                <Button to={`/membership?plan=${p.name.toLowerCase()}#join`} variant={f ? "primary" : "dark"} className="self-start">
                   Join {p.name}
                 </Button>
               </article>

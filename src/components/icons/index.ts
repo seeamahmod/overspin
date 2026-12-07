@@ -23,3 +23,4 @@ export { XTwitterGlyph32 } from "./XTwitterGlyph32";
 export { XmarkOutline18 } from "./XmarkOutline18";
 export { YoutubeGlyph32 } from "./YoutubeGlyph32";
 export { MinusOutline18 } from "./MinusOutline18";
+export { UserOutline18 } from "./UserOutline18";

@@ -470,8 +470,13 @@ export function Layout() {
   const go = useCallback(
     (to: string) => {
       if (busy.current) return;
-      if (to === pathname) {
-        lenis ? lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: "smooth" });
+      // Same page (maybe with ?query or #hash): no curtain, just update the URL and glide.
+      const [path, hash] = to.split("#");
+      if (path.split("?")[0] === pathname) {
+        if (path !== pathname || hash) navigate(to, { preventScrollReset: true });
+        const target = hash ? document.getElementById(hash) : null;
+        if (target) lenis ? lenis.scrollTo(target, { offset: -96, duration: 1.4 }) : target.scrollIntoView({ behavior: "smooth" });
+        else lenis ? lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       const curtain = curtainRef.current;

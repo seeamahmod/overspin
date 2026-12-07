@@ -10,6 +10,7 @@ import { Courts, Method } from "../sections/Method";
 import { CoachRail, Coaches, CoachSpotlight, Membership, Plans, Stories } from "../sections/Coaches";
 import { Booking, Faq } from "../sections/Booking";
 import { useLenis } from "../lib/motion";
+import { JoinForm } from "../sections/JoinForm";
 
 /* ------------------------------------------------------------------ */
 /* Home — the Figma page, top to bottom                                */
@@ -222,6 +223,7 @@ const compare: Array<[string, (string | boolean)[]]> = [
 ];
 
 export function MembershipPage() {
+  useHashScroll();
   return (
     <>
       <PageHero
@@ -285,6 +287,7 @@ export function MembershipPage() {
           </div>
         </div>
       </section>
+      <JoinForm />
       <Stories />
       <Faq />
     </>

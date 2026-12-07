@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
-import { faqs, img, site } from "../data/site";
-import { CalendarOutline18, ClockOutline18, GridOutline18, MapPinOutline18, PhoneOutline18 } from "../components/icons";
+import { useMemo, useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import { coaches, faqs, img, site } from "../data/site";
+import { CalendarOutline18, CheckOutline18, ClockOutline18, GridOutline18, MapPinOutline18, PhoneOutline18, UserOutline18 } from "../components/icons";
+import { ContactFields, Field, useContact } from "../components/ContactFields";
 import { Wave } from "../components/rail";
 import { Button, Eyebrow, Heading } from "../components/ui";
 
@@ -26,19 +28,60 @@ const isBooked = (day: number, surface: number, t: number) => (day * 7 + surface
 const label = "t-eyebrow flex items-center gap-2.5 text-mist";
 
 export function BookingWidget() {
+  const [params] = useSearchParams();
   const [day, setDay] = useState(2);
   const [surface, setSurface] = useState(0);
   const [time, setTime] = useState<number | null>(5);
-  const [sent, setSent] = useState(false);
+  const [coach, setCoach] = useState(() => (coaches.some((c) => c.slug === params.get("coach")) ? params.get("coach")! : ""));
+  const [sent, setSent] = useState<null | { name: string; email: string; phone: string; summary: string }>(null);
+  const contact = useContact();
 
   const booked = useMemo(() => times.map((_, i) => isBooked(day, surface, i)), [day, surface]);
   const chosen = time !== null && !booked[time] ? time : null;
   const court = surface === 0 ? `Clay court ${((day + (chosen ?? 0)) % 6) + 1}` : `Hard court ${((day + (chosen ?? 0)) % 2) + 1}`;
+  const coachName = coaches.find((c) => c.slug === coach)?.name;
+  const summary = `${days[day].d} ${days[day].n} Dec · ${chosen !== null ? times[chosen] : "pick a time"} · ${court}${coachName ? ` · with ${coachName}` : ""}`;
 
-  const reset = () => setSent(false);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (chosen === null) return;
+    if (!contact.validate()) {
+      document.getElementById("bk-details")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setSent({ ...contact.values, name: contact.values.name.trim(), summary });
+  };
+
+  const again = () => {
+    setSent(null);
+    contact.reset();
+  };
+
+  if (sent)
+    return (
+      <div className="flex flex-col items-start gap-6 rounded-[24px] border-2 border-lime/40 bg-white/4 p-6 backdrop-blur-sm sm:p-8" role="status" aria-live="polite">
+        <span className="flex size-14 items-center justify-center rounded-full bg-lime text-ink">
+          <CheckOutline18 width={26} height={26} />
+        </span>
+        <div className="flex flex-col gap-2">
+          <p className="font-display text-[40px] leading-[44px] text-white uppercase">Request received, {sent.name.split(" ")[0]}</p>
+          <p className="text-lg leading-7 font-semibold text-lime">{sent.summary}</p>
+        </div>
+        <p className="max-w-[560px] leading-[26px] text-mist">
+          We’re holding the slot for 15 minutes. A confirmation is on its way to <span className="text-white">{sent.email}</span>, and we’ll text{" "}
+          <span className="text-white">{sent.phone}</span> if anything changes.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Button onClick={again}>Book another slot</Button>
+          <Button href={site.phoneHref} variant="ghost">
+            Call the club
+          </Button>
+        </div>
+      </div>
+    );
 
   return (
-    <div className="flex flex-col gap-7 rounded-[24px] border-2 border-white/10 bg-white/4 p-5 backdrop-blur-sm sm:p-7" data-reveal data-delay="0.1">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-7 rounded-[24px] border-2 border-white/10 bg-white/4 p-5 backdrop-blur-sm sm:p-7" data-reveal data-delay="0.1">
       <fieldset className="flex flex-col gap-3.5">
         <legend className={`${label} mb-3.5`}>
           <CalendarOutline18 width={20} height={20} className="text-lime" /> December 2026
@@ -52,10 +95,7 @@ export function BookingWidget() {
                 type="button"
                 aria-pressed={on}
                 aria-label={`${x.d} ${x.n} December`}
-                onClick={() => {
-                  setDay(i);
-                  reset();
-                }}
+                onClick={() => setDay(i)}
                 className={`flex aspect-square w-full max-w-[76px] flex-col items-center justify-center gap-0.5 justify-self-center rounded-xl transition-[background-color,border-color,color,scale] duration-300 active:scale-95 sm:rounded-2xl ${
                   on ? "bg-lime text-ink" : "border-2 border-white/12 text-white hover:border-white/40"
                 }`}
@@ -78,10 +118,7 @@ export function BookingWidget() {
             key={s}
             type="button"
             aria-pressed={surface === i}
-            onClick={() => {
-              setSurface(i);
-              reset();
-            }}
+            onClick={() => setSurface(i)}
             className={`rounded-full px-4 py-3 text-sm leading-5 font-medium transition-colors duration-300 ${
               surface === i ? "bg-lime text-ink" : "border-2 border-white/20 text-white hover:border-white/50"
             }`}
@@ -106,10 +143,7 @@ export function BookingWidget() {
                 disabled={b}
                 aria-pressed={on}
                 aria-label={b ? `${t}, booked` : t}
-                onClick={() => {
-                  setTime(i);
-                  reset();
-                }}
+                onClick={() => setTime(i)}
                 className={`h-12 rounded-full text-sm leading-5 font-medium transition-[background-color,border-color,color] duration-300 ${
                   b
                     ? "cursor-not-allowed border-2 border-white/8 text-white/32 line-through"
@@ -127,27 +161,41 @@ export function BookingWidget() {
 
       <div className="h-0.5 bg-white/10" />
 
+      <fieldset id="bk-details" className="flex flex-col gap-4">
+        <legend className={`${label} mb-4`}>
+          <UserOutline18 width={20} height={20} className="text-lime" /> Your details
+        </legend>
+        <ContactFields c={contact} idPrefix="bk" />
+        <Field id="bk-coach" label="Coach (optional)" icon={<UserOutline18 />}>
+          <select
+            id="bk-coach"
+            value={coach}
+            onChange={(e) => setCoach(e.target.value)}
+            className="h-full w-full min-w-0 cursor-pointer bg-transparent text-base text-white outline-none [&>option]:text-ink"
+          >
+            <option value="">No coach — court only</option>
+            {coaches.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                Lesson with {c.name} · {c.rates[0].price}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <p className="text-sm leading-5 text-mist">We only use these to confirm your booking and reach you if anything changes.</p>
+      </fieldset>
+
+      <div className="h-0.5 bg-white/10" />
+
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-0.5" aria-live="polite">
-          {sent ? (
-            <>
-              <p className="leading-6 font-semibold text-lime">Request received — check your inbox.</p>
-              <p className="text-sm leading-5 text-mist">We hold the slot for 15 minutes while we confirm.</p>
-            </>
-          ) : (
-            <>
-              <p className="leading-6 font-semibold text-white">
-                {days[day].d} {days[day].n} Dec · {chosen !== null ? times[chosen] : "pick a time"} · {court}
-              </p>
-              <p className="text-sm leading-5 text-mist">€24 members · €32 guests · rackets free</p>
-            </>
-          )}
+        <div className="flex flex-col gap-0.5">
+          <p className="leading-6 font-semibold text-white">{summary}</p>
+          <p className="text-sm leading-5 text-mist">€24 members · €32 guests · rackets free</p>
         </div>
-        <Button onClick={() => setSent(true)} disabled={chosen === null || sent} className="self-start sm:self-auto">
-          {sent ? "Slot held" : "Confirm booking"}
+        <Button type="submit" disabled={chosen === null} className="self-start sm:self-auto">
+          Confirm booking
         </Button>
       </div>
-    </div>
+    </form>
   );
 }
 
