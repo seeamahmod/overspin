@@ -128,7 +128,7 @@ function Nav() {
       <div
         ref={menuRef}
         id="mobile-menu"
-        className="fixed inset-0 z-40 hidden flex-col justify-between bg-forest px-5 pt-28 pb-8 md:px-8 lg:hidden"
+        className="fixed inset-0 z-40 hidden flex-col gap-10 overflow-y-auto overscroll-contain bg-forest px-5 pt-28 pb-[calc(env(safe-area-inset-bottom)+7rem)] md:px-8 lg:hidden"
         style={{ clipPath: "inset(0 0 100% 0)" }}
         aria-hidden={!open}
       >
@@ -147,7 +147,7 @@ function Nav() {
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-1 text-mist" data-menu-item>
+        <div className="flex flex-col gap-1 border-t-2 border-forest-line pt-6 text-mist" data-menu-item>
           <a href={site.phoneHref} className="text-lg font-semibold text-white">
             {site.phone}
           </a>

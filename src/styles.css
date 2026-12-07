@@ -191,6 +191,19 @@ html.fx [data-hero-intro] {
   display: none;
 }
 
+/* Browser autofill paints inputs pale blue; keep each field's own colours. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: currentColor;
+  caret-color: currentColor;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+input:autofill {
+  background-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

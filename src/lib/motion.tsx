@@ -111,12 +111,14 @@ function setupParallaxImages(root: HTMLElement) {
 function setupParallaxElements(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
     const speed = num(el.dataset.parallax, 1.1);
-    const t = (1 - speed) * 400;
+    // Chips sit on the bottom edge of a clipped photo, so they only ever drift
+    // up from their resting place; drifting down would push them out of frame.
+    const t = Math.abs(1 - speed) * 800;
     gsap.fromTo(
       el,
-      { y: -t },
+      { y: 0 },
       {
-        y: t,
+        y: -t,
         ease: "none",
         scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
       },
@@ -184,8 +186,10 @@ function setupReveals(root: HTMLElement) {
 
   root.querySelectorAll<HTMLElement>("[data-stagger]").forEach((el) => {
     const items = Array.from(el.children) as HTMLElement[];
+    // A horizontal rail clips anything pushed below it, so rails slide in sideways.
+    const rail = /auto|scroll/.test(getComputedStyle(el).overflowX);
     gsap.from(items, {
-      y: 64,
+      ...(rail ? { x: 64 } : { y: 64 }),
       opacity: 0,
       duration: 1.3,
       stagger: num(el.dataset.stagger, 0.12),

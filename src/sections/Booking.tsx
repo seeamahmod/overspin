@@ -10,15 +10,19 @@ import { Button, Eyebrow, Heading } from "../components/ui";
 /* 10 · Book a court — a working (front-end) booking widget             */
 /* ------------------------------------------------------------------ */
 
-const days = [
-  { d: "Mon", n: 7 },
-  { d: "Tue", n: 8 },
-  { d: "Wed", n: 9 },
-  { d: "Thu", n: 10 },
-  { d: "Fri", n: 11 },
-  { d: "Sat", n: 12 },
-  { d: "Sun", n: 13 },
-];
+/** The next seven days, starting today, so a past date is never offered. */
+const days = Array.from({ length: 7 }, (_, i) => {
+  const t = new Date();
+  t.setHours(12, 0, 0, 0);
+  t.setDate(t.getDate() + i);
+  return {
+    d: i === 0 ? "Today" : t.toLocaleDateString("en-GB", { weekday: "short" }),
+    n: t.getDate(),
+    m: t.toLocaleDateString("en-GB", { month: "short" }),
+    month: t.toLocaleDateString("en-GB", { month: "long", year: "numeric" }),
+  };
+});
+const monthLabel = days[0].month === days[6].month ? days[0].month : `${days[0].m} – ${days[6].month}`;
 const times = ["07:00", "08:00", "09:00", "10:00", "17:00", "18:00", "19:00", "20:00"];
 const surfaces = ["Red clay", "Hard court"] as const;
 
@@ -29,18 +33,19 @@ const label = "t-eyebrow flex items-center gap-2.5 text-mist";
 
 export function BookingWidget() {
   const [params] = useSearchParams();
-  const [day, setDay] = useState(2);
+  const [day, setDay] = useState(1);
   const [surface, setSurface] = useState(0);
   const [time, setTime] = useState<number | null>(5);
   const [coach, setCoach] = useState(() => (coaches.some((c) => c.slug === params.get("coach")) ? params.get("coach")! : ""));
   const [sent, setSent] = useState<null | { name: string; email: string; phone: string; summary: string }>(null);
   const contact = useContact();
 
-  const booked = useMemo(() => times.map((_, i) => isBooked(day, surface, i)), [day, surface]);
+  // Today's slots that have already started can't be booked either.
+  const booked = useMemo(() => times.map((t, i) => isBooked(day, surface, i) || (day === 0 && parseInt(t) <= new Date().getHours())), [day, surface]);
   const chosen = time !== null && !booked[time] ? time : null;
   const court = surface === 0 ? `Clay court ${((day + (chosen ?? 0)) % 6) + 1}` : `Hard court ${((day + (chosen ?? 0)) % 2) + 1}`;
   const coachName = coaches.find((c) => c.slug === coach)?.name;
-  const summary = `${days[day].d} ${days[day].n} Dec · ${chosen !== null ? times[chosen] : "pick a time"} · ${court}${coachName ? ` · with ${coachName}` : ""}`;
+  const summary = `${days[day].d} ${days[day].n} ${days[day].m} ·${chosen !== null ? times[chosen] : "pick a time"} · ${court}${coachName ? ` · with ${coachName}` : ""}`;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -84,7 +89,7 @@ export function BookingWidget() {
     <form onSubmit={submit} noValidate className="flex flex-col gap-7 rounded-[24px] border-2 border-white/10 bg-white/4 p-5 backdrop-blur-sm sm:p-7" data-reveal data-delay="0.1">
       <fieldset className="flex flex-col gap-3.5">
         <legend className={`${label} mb-3.5`}>
-          <CalendarOutline18 width={20} height={20} className="text-lime" /> December 2026
+          <CalendarOutline18 width={20} height={20} className="text-lime" /> {monthLabel}
         </legend>
         <div className="grid grid-cols-7 gap-1.5 sm:gap-3 md:gap-4">
           {days.map((x, i) => {
@@ -94,13 +99,13 @@ export function BookingWidget() {
                 key={x.n}
                 type="button"
                 aria-pressed={on}
-                aria-label={`${x.d} ${x.n} December`}
+                aria-label={`${x.d} ${x.n} ${x.month}`}
                 onClick={() => setDay(i)}
-                className={`flex aspect-square w-full max-w-[76px] flex-col items-center justify-center gap-0.5 justify-self-center rounded-xl transition-[background-color,border-color,color,scale] duration-300 active:scale-95 sm:rounded-2xl ${
+                className={`flex h-16 w-full max-w-[76px] flex-col items-center justify-center gap-1 justify-self-center rounded-xl sm:aspect-square sm:h-auto sm:gap-0.5 transition-[background-color,border-color,color,scale] duration-300 active:scale-95 sm:rounded-2xl ${
                   on ? "bg-lime text-ink" : "border-2 border-white/12 text-white hover:border-white/40"
                 }`}
               >
-                <span className={`text-[11px] leading-4 sm:text-xs ${on ? "text-ink" : "text-mist"}`}>{x.d}</span>
+                <span className={`text-[10px] leading-3 sm:text-xs sm:leading-4 ${on ? "text-ink" : "text-mist"}`}>{x.d}</span>
                 <span className="font-display text-xl leading-6 sm:text-[28px] sm:leading-8">{x.n}</span>
               </button>
             );

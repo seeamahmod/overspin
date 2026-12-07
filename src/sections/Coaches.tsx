@@ -196,7 +196,7 @@ export function Plans() {
             return (
               <article
                 key={p.name}
-                className={`flex w-[86%] max-w-[420px] shrink-0 snap-start flex-col gap-7 rounded-[24px] p-6 transition-transform duration-700 ease-[var(--ease-out-soft)] hover:-translate-y-2 sm:w-[60%] md:w-[46%] lg:min-h-[566px] lg:w-auto lg:max-w-none lg:p-8 ${
+                className={`flex w-[86%] max-w-[420px] shrink-0 snap-start flex-col gap-7 rounded-[24px] p-6 transition-transform duration-700 ease-[var(--ease-out-soft)] sm:w-[60%] lg:hover:-translate-y-2 md:w-[46%] lg:min-h-[566px] lg:w-auto lg:max-w-none lg:p-8 ${
                   f ? "bg-forest" : "bg-white"
                 }`}
               >
