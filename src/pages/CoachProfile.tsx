@@ -135,7 +135,7 @@ export function CoachProfile() {
           <div className="grid gap-4 md:grid-cols-3 md:gap-6" data-stagger="0.1">
             {c.focus.map((f, i) => (
               <article key={f.title} className="flex flex-col gap-5 rounded-[24px] bg-white p-7 transition-transform duration-700 ease-[var(--ease-out-soft)] hover:-translate-y-2 lg:p-8">
-                <span className="font-display text-[56px] leading-[56px] text-lime [-webkit-text-stroke:2px_var(--color-forest)]">0{i + 1}</span>
+                <span className="font-display text-[56px] leading-[56px] text-forest">0{i + 1}</span>
                 <h3 className="font-display text-[32px] leading-9 text-ink uppercase">{f.title}</h3>
                 <p className="leading-[26px] text-muted">{f.body}</p>
               </article>
