@@ -203,12 +203,13 @@ export function Booking() {
   return (
     <section className="section-y relative isolate overflow-hidden bg-deep">
       <Wave className="-z-10" />
-      <div className="wrap flex flex-col gap-12 lg:flex-row lg:gap-20">
-        <div className="flex min-w-0 flex-1 flex-col gap-10">
-          <div className="flex flex-col gap-5">
-            <Eyebrow tone="light">Court booking</Eyebrow>
-            <Heading lead="Book a tennis court in Valencia" accent="in under a minute" accentClass="text-lime" className="text-white" />
-          </div>
+      <div className="wrap flex flex-col gap-12 lg:gap-20">
+        <div className="flex flex-col gap-5">
+          <Eyebrow tone="light">Court booking</Eyebrow>
+          <Heading lead="Book a tennis court in Valencia" accent="in a minute" accentClass="text-lime" className="text-white" />
+        </div>
+        <div className="flex flex-col gap-12 lg:flex-row lg:gap-20">
+        <div className="flex min-w-0 flex-1 flex-col">
           <BookingWidget />
         </div>
 
@@ -237,13 +238,14 @@ export function Booking() {
             </span>
           </a>
         </div>
+        </div>
       </div>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 11 · FAQ                                                            */
+/* 11 · FAQ                                                           */
 /* ------------------------------------------------------------------ */
 
 export function Faq() {
