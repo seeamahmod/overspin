@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo mark &#226;&#128;&#148; tennis court" clip-path="url(#clip0_0_6)">
+<path id="Vector" d="M24 0H8C3.58172 0 0 3.58172 0 8V24C0 28.4183 3.58172 32 8 32H24C28.4183 32 32 28.4183 32 24V8C32 3.58172 28.4183 0 24 0Z" fill="#D4F25A"/>
+<g id="Group">
+<path id="Vector_2" d="M9 5H23C23.5523 5 24 5.44772 24 6V26C24 26.5523 23.5523 27 23 27H9C8.44772 27 8 26.5523 8 26V6C8 5.44772 8.44772 5 9 5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1712"/>
+<path id="Vector_3" d="M5 16H27" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1712"/>
+<path id="Vector_4" d="M8 10.5H24M8 21.5H24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1712"/>
+<path id="Vector_5" d="M16 10.5V21.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1712"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>
