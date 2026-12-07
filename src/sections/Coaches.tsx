@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { coaches, img, plans, stories } from "../data/site";
-import { ArrowUpRightOutline18, CheckOutline18, StarGlyph18 } from "../components/icons";
+import { CheckOutline18, StarGlyph18 } from "../components/icons";
 import { RailArrows, useRail } from "../components/rail";
-import { Button, Eyebrow, Heading, TLink } from "../components/ui";
+import { ArrowCircle, Button, Eyebrow, Heading, TLink } from "../components/ui";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 
 /* ------------------------------------------------------------------ */
@@ -88,9 +88,7 @@ export function CoachRail() {
               <span className="text-xl leading-7 font-semibold text-ink">{c.name}</span>
               <span className="text-sm leading-5 text-muted">{c.role}</span>
             </span>
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ink transition-[rotate,background-color] duration-500 group-hover:rotate-45 group-hover:bg-lime">
-              <ArrowUpRightOutline18 />
-            </span>
+            <ArrowCircle size={44} className="bg-white text-ink transition-colors duration-500 group-hover:bg-lime" />
           </TLink>
         ))}
       </div>

@@ -1,7 +1,6 @@
 import { img, programs } from "../data/site";
-import { ArrowUpRightOutline18 } from "../components/icons";
 import { useRail, RailArrows } from "../components/rail";
-import { Eyebrow, Heading, TLink } from "../components/ui";
+import { ArrowCircle, Eyebrow, Heading, TLink } from "../components/ui";
 
 /* ------------------------------------------------------------------ */
 /* 03 · Philosophy                                                     */
@@ -103,13 +102,7 @@ export function ProgramCards() {
               <p className="leading-6 text-white/80">{p.meta}</p>
               <div className="flex items-center justify-between border-t-2 border-white/24 pt-4">
                 <span className="font-semibold text-lime">{p.price}</span>
-                <span
-                  className={`flex size-11 items-center justify-center rounded-full transition-[rotate,background-color] duration-500 group-hover:rotate-45 ${
-                    p.accent ? "bg-lime text-ink" : "bg-white text-ink group-hover:bg-lime"
-                  }`}
-                >
-                  <ArrowUpRightOutline18 />
-                </span>
+                <ArrowCircle size={44} className="bg-white text-ink transition-colors duration-500 group-hover:bg-lime" />
               </div>
             </div>
           </TLink>

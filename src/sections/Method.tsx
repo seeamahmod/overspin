@@ -131,12 +131,12 @@ export function Courts({ showHeader = true }: { showHeader?: boolean }) {
             </Tile>
 
             <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:flex lg:h-[480px] lg:w-[340px] lg:shrink-0 lg:flex-col desk:w-[384px]">
-              <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] bg-lime p-7 lg:flex-1" data-reveal data-delay="0.1">
+              <div className="@container flex min-h-[220px] flex-col justify-between rounded-[24px] bg-lime p-7 lg:flex-1" data-reveal data-delay="0.1">
                 <p className="t-eyebrow flex items-center gap-2.5 text-ink">
                   <ClockOutline18 width={20} height={20} /> Open every day
                 </p>
                 {/* [count-up] Hours */}
-                <p className="font-display text-[52px] leading-[60px] whitespace-nowrap text-ink uppercase desk:text-[64px]">
+                <p className="font-display text-[clamp(36px,19.5cqw,64px)] leading-[0.94] whitespace-nowrap text-ink uppercase">
                   <span data-count>7</span> am – <span data-count>11</span> pm
                 </p>
               </div>
