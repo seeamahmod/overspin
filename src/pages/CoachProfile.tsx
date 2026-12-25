@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { coaches, programs, site } from "../data/site";
+import { coaches, programs, site, focusStyle } from "../data/site";
 import { ArrowCircle, Button, Eyebrow, Heading, TLink } from "../components/ui";
 import { CalendarOutline18, CheckOutline18, MapPinOutline18 } from "../components/icons";
 import { NotFound } from "./index";
@@ -63,7 +63,7 @@ export function CoachProfile() {
             data-parallax-img="0.95"
             data-clip
           >
-            <img src={c.image} alt={`Portrait of ${c.name}`} fetchPriority="high" decoding="async" className="absolute inset-x-0 w-full object-cover object-[50%_25%]" data-parallax-target />
+            <img src={c.image} style={focusStyle(c.image)} alt={`Portrait of ${c.name}`} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_25%]" data-parallax-target />
             <div className="relative flex items-center gap-2.5 self-start rounded-full bg-white py-2.5 pr-4 pl-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.2)]" data-parallax="1.1">
               <span className="flex size-7 items-center justify-center rounded-full bg-lime text-ink">
                 <CheckOutline18 width={16} height={16} />
@@ -252,7 +252,7 @@ export function CoachProfile() {
             <div className="grid gap-6 md:grid-cols-2" data-stagger="0.1">
               {leads.map((p) => (
                 <TLink key={p.slug} to={`/programs#${p.slug}`} data-cursor="Explore" className="group relative flex h-[420px] flex-col justify-end overflow-hidden rounded-[24px] p-7">
-                  <img src={p.image} alt="" loading="lazy" decoding="async" className="zoom-img absolute inset-0 size-full object-cover" />
+                  <img src={p.image} style={focusStyle(p.image)} alt="" loading="lazy" decoding="async" className="zoom-img absolute inset-0 size-full object-cover" />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(5,20,15,0)] to-[rgba(5,20,15,0.85)]" />
                   <div className="relative flex items-end justify-between gap-6">
                     <div className="flex flex-col gap-2">
@@ -282,7 +282,7 @@ export function CoachProfile() {
             {others.map((o) => (
               <TLink key={o.slug} to={`/coaches/${o.slug}`} className="group flex flex-col gap-5" data-cursor="Profile">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
-                  <img src={o.image} alt={`Portrait of ${o.name}`} loading="lazy" decoding="async" className="zoom-img size-full object-cover object-[50%_25%]" />
+                  <img src={o.image} style={focusStyle(o.image)} alt={`Portrait of ${o.name}`} loading="lazy" decoding="async" className="zoom-img size-full object-cover object-[50%_25%]" />
                 </div>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-1">

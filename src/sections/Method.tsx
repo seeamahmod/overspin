@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { amenities, img, steps } from "../data/site";
+import { amenities, img, steps, focusStyle } from "../data/site";
 import {
   BoltOutline18,
   CheckOutline18,
@@ -39,7 +39,7 @@ export function Method() {
             alt="Player holding a racket up to the camera"
             loading="lazy"
             decoding="async"
-            className="absolute inset-x-0 w-full object-cover object-[50%_35%]"
+            className="absolute inset-0 size-full object-cover object-[50%_35%]"
             data-parallax-target
           />
           {/* [parallax 1.15] Session chip */}
@@ -97,7 +97,7 @@ export function Method() {
 function Tile({ src, alt, speed, className = "", children, delay }: { src: string; alt: string; speed: number; className?: string; children?: React.ReactNode; delay?: number }) {
   return (
     <div className={`group relative overflow-hidden rounded-[24px] ${className}`} data-parallax-img={speed} data-clip data-delay={delay}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" className="zoom-img absolute inset-x-0 w-full object-cover" data-parallax-target />
+      <img src={src} style={focusStyle(src)} alt={alt} loading="lazy" decoding="async" className="zoom-img absolute inset-0 size-full object-cover" data-parallax-target />
       {children}
     </div>
   );

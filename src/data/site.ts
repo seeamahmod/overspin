@@ -20,6 +20,16 @@ import marc from "../assets/img/avatar-marc.webp";
 import bookingRacket from "../assets/img/booking-racket.webp";
 import cta from "../assets/img/cta.webp";
 
+/** Object-position per photo, so no frame cuts a head or the racket. */
+const focus = new Map([
+  [ava, "50% 0%"],
+  [programAdult, "50% 5%"],
+  [programJunior, "50% 20%"],
+  [methodRacket, "50% 32%"],
+  [practice, "50% 55%"],
+]);
+export const focusStyle = (image: string) => (focus.has(image) ? { objectPosition: focus.get(image) } : undefined);
+
 export const img = {
   hero,
   philosophy,

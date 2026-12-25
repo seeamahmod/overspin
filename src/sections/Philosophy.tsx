@@ -1,4 +1,4 @@
-import { img, programs } from "../data/site";
+import { img, programs, focusStyle } from "../data/site";
 import { useRail, RailArrows } from "../components/rail";
 import { ArrowCircle, Eyebrow, Heading, TLink } from "../components/ui";
 
@@ -32,7 +32,7 @@ export function Philosophy() {
               alt="Junior player standing at the net on a green court"
               loading="lazy"
               decoding="async"
-              className="absolute inset-x-0 w-full object-cover object-[50%_20%]"
+              className="absolute inset-0 size-full object-cover object-[50%_20%]"
               data-parallax-target
             />
           </div>
@@ -87,7 +87,7 @@ export function ProgramCards() {
           >
             {/* [parallax 0.95] Program card */}
             <div className="absolute inset-0 -z-0 overflow-hidden" data-parallax-img="0.95" aria-hidden="true">
-              <img src={p.image} alt="" loading="lazy" decoding="async" className="zoom-img absolute inset-x-0 w-full object-cover" data-parallax-target />
+              <img src={p.image} style={focusStyle(p.image)} alt="" loading="lazy" decoding="async" className="zoom-img absolute inset-0 size-full object-cover" data-parallax-target />
             </div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(5,20,15,0)] to-[rgba(5,20,15,0.82)]" />
 

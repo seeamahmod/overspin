@@ -224,7 +224,7 @@ export function Booking() {
           data-parallax-img="0.85"
           data-clip
         >
-          <img src={img.bookingRacket} alt="Racket and water bottle resting on a clay court" loading="lazy" decoding="async" className="absolute inset-x-0 w-full object-cover" data-parallax-target />
+          <img src={img.bookingRacket} alt="Racket and water bottle resting on a clay court" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" data-parallax-target />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(5,20,15,0)] to-[rgba(5,20,15,0.5)]" />
           {/* [parallax 1.1] Address chip */}
           <a

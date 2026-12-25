@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { coaches, img, plans, stories } from "../data/site";
+import { coaches, img, plans, stories, focusStyle } from "../data/site";
 import { CheckOutline18, StarGlyph18 } from "../components/icons";
 import { RailArrows, useRail } from "../components/rail";
 import { ArrowCircle, Button, Eyebrow, Heading, TLink } from "../components/ui";
@@ -55,7 +55,7 @@ export function CoachSpotlight() {
         data-parallax-img="0.95"
         data-clip
       >
-        <img src={img.ines} alt="Inés Marlow on court holding a racket" loading="lazy" decoding="async" className="absolute inset-x-0 w-full object-cover object-[50%_25%]" data-parallax-target />
+        <img src={img.ines} alt="Inés Marlow on court holding a racket" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_25%]" data-parallax-target />
         {/* [parallax 1.1] Availability chip */}
         <div className="relative flex items-center gap-2.5 self-start rounded-full bg-white py-2.5 pr-4 pl-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.2)]" data-parallax="1.1">
           <span className="flex size-7 items-center justify-center rounded-full bg-lime text-ink">
@@ -87,7 +87,7 @@ export function CoachRail() {
             className="group flex w-[88%] shrink-0 snap-start items-center gap-4 rounded-[20px] bg-sand p-4 transition-colors duration-500 hover:bg-line sm:w-[420px] lg:w-[calc((100%-48px)/3)]"
           >
             <span className="size-[88px] shrink-0 overflow-hidden rounded-2xl">
-              <img src={c.image} alt="" loading="lazy" decoding="async" className="zoom-img size-full object-cover" />
+              <img src={c.image} style={focusStyle(c.image)} alt="" loading="lazy" decoding="async" className="zoom-img size-full object-cover" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="text-xl leading-7 font-semibold text-ink">{c.name}</span>

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { gsap, prefersReducedMotion } from "../lib/motion";
+import { focusStyle } from "../data/site";
 import { TLink } from "./ui";
 
 /** Subpage hero: lagging background (parallax 0.85), masked title, lifted copy on scroll. */
@@ -42,7 +43,7 @@ export function PageHero({
   return (
     <section ref={ref} className="relative isolate flex min-h-[600px] flex-col overflow-hidden bg-ink lg:h-[82svh] lg:min-h-[680px] desk:max-h-[920px]">
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <img src={image} alt="" fetchPriority="high" decoding="async" data-bg className="absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
+        <img src={image} alt="" fetchPriority="high" decoding="async" data-bg className="absolute inset-0 size-full object-cover" style={focusStyle(image) ?? { objectPosition: position }} />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/10 to-ink/80" />
       </div>
       <div className="wrap flex flex-1 flex-col justify-end gap-6 pt-32 pb-12 lg:pb-16" data-copy>

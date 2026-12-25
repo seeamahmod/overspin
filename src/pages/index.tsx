@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation, useParams } from "react-router-dom";
-import { coaches, img, journal, plans, programs } from "../data/site";
+import { coaches, img, journal, plans, programs, focusStyle } from "../data/site";
 import { PageHero } from "../components/PageHero";
 import { Button, Eyebrow, Heading, TLink } from "../components/ui";
 import { ArrowUpRightOutline18, CheckOutline18, ClockOutline18, MinusOutline18 } from "../components/icons";
@@ -83,7 +83,7 @@ export function ProgramsPage() {
           {programs.map((p, i) => (
             <article key={p.slug} id={p.slug} className={`flex scroll-mt-28 flex-col gap-10 lg:items-center lg:gap-20 ${i % 2 ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
               <div className="relative h-[440px] overflow-hidden rounded-[24px] sm:h-[560px] lg:h-[640px] lg:w-[560px] lg:shrink-0" data-parallax-img="0.88" data-clip>
-                <img src={p.image} alt={`${p.title} session`} loading="lazy" decoding="async" className="absolute inset-x-0 w-full object-cover" data-parallax-target />
+                <img src={p.image} style={focusStyle(p.image)} alt={`${p.title} session`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" data-parallax-target />
                 <span className="absolute top-6 left-6 rounded-full border-2 border-white/24 bg-white/16 px-3.5 py-2 text-sm font-medium text-white backdrop-blur-[8px]">
                   {p.tag}
                 </span>
@@ -159,7 +159,7 @@ export function CoachesPage() {
             {team.map((c) => (
               <TLink key={c.slug} to={`/coaches/${c.slug}`} className="group flex flex-col gap-5" data-cursor="Profile">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
-                  <img src={c.image} alt={`Portrait of ${c.name}`} loading="lazy" decoding="async" className="zoom-img size-full object-cover object-top" />
+                  <img src={c.image} style={focusStyle(c.image)} alt={`Portrait of ${c.name}`} loading="lazy" decoding="async" className="zoom-img size-full object-cover object-top" />
                   <span className="absolute top-4 right-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink">{c.langs}</span>
                 </div>
                 <div className="flex flex-col gap-2">
@@ -302,7 +302,7 @@ function ArticleCard({ a, big = false }: { a: (typeof journal)[number]; big?: bo
   return (
     <TLink to={`/journal/${a.slug}`} className={`group flex flex-col gap-5 ${big ? "lg:col-span-2" : ""}`} data-cursor="Read">
       <div className={`relative overflow-hidden rounded-[24px] ${big ? "aspect-[4/3] lg:aspect-[16/10]" : "aspect-[4/3]"}`}>
-        <img src={a.image} alt="" loading="lazy" decoding="async" className="zoom-img size-full object-cover" />
+        <img src={a.image} style={focusStyle(a.image)} alt="" loading="lazy" decoding="async" className="zoom-img size-full object-cover" />
         <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink">{a.tag}</span>
       </div>
       <div className="flex flex-col gap-3">
