@@ -441,13 +441,13 @@ function Cursor() {
 /* ------------------------------------------------------------------ */
 
 const titles: Record<string, string> = {
-  "/": "Overspin — Tennis academy & club in Valencia",
-  "/programs": "Tennis lessons & programs — Overspin Valencia",
-  "/coaches": "Coaches — Overspin Valencia",
-  "/courts": "Courts & facilities — Overspin Valencia",
-  "/membership": "Membership — Overspin Valencia",
-  "/journal": "Journal — Overspin Valencia",
-  "/book": "Book a court — Overspin Valencia",
+  "/": "Overspin | Tennis academy & club in Valencia",
+  "/programs": "Overspin | Tennis lessons & programs",
+  "/coaches": "Overspin | Coaches",
+  "/courts": "Overspin | Courts & facilities",
+  "/membership": "Overspin | Membership",
+  "/journal": "Overspin | Journal",
+  "/book": "Overspin | Book a court",
 };
 
 export function Layout() {
@@ -464,7 +464,7 @@ export function Layout() {
     const coach = coaches.find((c) => pathname === `/coaches/${c.slug}`);
     document.title =
       titles[pathname] ??
-      (coach ? `${coach.name}, ${coach.title} — Overspin Valencia` : pathname.startsWith("/journal/") ? "Journal — Overspin Valencia" : "Overspin");
+      (coach ? `Overspin | ${coach.name}, ${coach.title}` : pathname.startsWith("/journal/") ? "Overspin | Journal" : "Overspin");
   }, [pathname]);
 
   const go = useCallback(
