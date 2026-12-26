@@ -3,14 +3,14 @@ import { gsap, prefersReducedMotion } from "../lib/motion";
 import { focusStyle } from "../data/site";
 import { TLink } from "./ui";
 
-/** Subpage hero: lagging background (parallax 0.85), masked title, lifted copy on scroll. */
+/** Subpage hero (article titles, which have no accent, are set smaller): lagging background (parallax 0.85), masked title, lifted copy on scroll. */
 export function PageHero({
   eyebrow,
   title,
   accent,
   intro,
   image,
-  position = "50% 50%",
+  position,
   children,
 }: {
   eyebrow: string;
@@ -43,7 +43,7 @@ export function PageHero({
   return (
     <section ref={ref} className="relative isolate flex min-h-[600px] flex-col overflow-hidden bg-ink lg:h-[82svh] lg:min-h-[680px] desk:max-h-[920px]">
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <img src={image} alt="" fetchPriority="high" decoding="async" data-bg className="absolute inset-0 size-full object-cover" style={focusStyle(image) ?? { objectPosition: position }} />
+        <img src={image} alt="" fetchPriority="high" decoding="async" data-bg className="absolute inset-0 size-full object-cover" style={position ? { objectPosition: position } : focusStyle(image)} />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/10 to-ink/80" />
       </div>
       <div className="wrap flex flex-1 flex-col justify-end gap-6 pt-32 pb-12 lg:pb-16" data-copy>
@@ -54,7 +54,7 @@ export function PageHero({
           <span aria-hidden="true">/</span>
           <span className="text-lime">{eyebrow}</span>
         </nav>
-        <h1 className="t-hero max-w-[1000px] text-white" data-split>
+        <h1 className={`t-hero text-white ${accent ? "max-w-[1000px]" : "max-w-[1080px] max-sm:text-[clamp(52px,14.5vw,64px)] lg:text-[clamp(72px,7.4vw,108px)]"}`} data-split>
           {title} {accent && <span className="text-lime">{accent}</span>}
         </h1>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

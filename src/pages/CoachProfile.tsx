@@ -12,7 +12,8 @@ export function CoachProfile() {
   const { slug } = useParams();
   const c = coaches.find((x) => x.slug === slug);
   if (!c) return <NotFound />;
-  const others = coaches.filter((x) => x.slug !== c.slug);
+  const at = coaches.indexOf(c);
+  const others = [1, 2, 3].map((n) => coaches[(at + n) % coaches.length]);
   const leads = programs.filter((p) => c.programs.includes(p.slug));
 
   return (
@@ -247,7 +248,7 @@ export function CoachProfile() {
           <div className="wrap flex flex-col gap-12">
             <div className="flex flex-col gap-5">
               <Eyebrow>Programs</Eyebrow>
-              <Heading lead={`Train with ${c.first}`} accent="in a group" />
+              <Heading lead={`Train with ${c.first}`} accent="on a program" />
             </div>
             <div className="grid gap-6 md:grid-cols-2" data-stagger="0.1">
               {leads.map((p) => (
@@ -274,7 +275,7 @@ export function CoachProfile() {
         <div className="wrap flex flex-col gap-12">
           <div className="flex items-end justify-between gap-6">
             <Heading lead="Meet the" accent="rest of the team" />
-            <TLink to="/coaches" className="u-link hidden shrink-0 font-semibold text-forest sm:block">
+            <TLink to="/coaches" className="u-link shrink-0 font-semibold text-forest">
               All coaches
             </TLink>
           </div>

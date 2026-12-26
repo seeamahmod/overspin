@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { plans, site } from "../data/site";
-import { CalendarOutline18, CheckOutline18 } from "../components/icons";
+import { coaches, plans, programs, site } from "../data/site";
+import { BallTennisOutline18, CalendarOutline18, CheckOutline18, UserOutline18 } from "../components/icons";
 import { ContactFields, Field, useContact } from "../components/ContactFields";
 import { Button, Eyebrow, Heading } from "../components/ui";
 
+const select = "h-full w-full min-w-0 cursor-pointer truncate bg-transparent text-base text-ink outline-none";
 const months = ["January 2027", "February 2027", "March 2027", "April 2027"];
 
 /** Membership sign-up: plan + billing + how to reach you. Front-end only. */
@@ -14,6 +15,8 @@ export function JoinForm() {
   const [plan, setPlan] = useState(fromUrl >= 0 ? fromUrl : 1);
   const [yearly, setYearly] = useState(false);
   const [start, setStart] = useState(months[0]);
+  const [program, setProgram] = useState("");
+  const [coach, setCoach] = useState("");
   const [done, setDone] = useState<null | { name: string; email: string }>(null);
   const contact = useContact();
 
@@ -60,6 +63,8 @@ export function JoinForm() {
             <p className="font-display text-[40px] leading-[44px] text-white uppercase">Welcome aboard, {done.name.split(" ")[0]}</p>
             <p className="text-lg leading-7 font-semibold text-lime">
               {p.name} · {price} · from {start}
+              {program && ` · ${program}`}
+              {coach && ` · with ${coach}`}
             </p>
             <p className="max-w-[520px] leading-[26px] text-mist">
               We’ve sent the details to <span className="text-white">{done.email}</span>. The front desk will call you within the hour to book your free
@@ -116,9 +121,25 @@ export function JoinForm() {
                 </div>
               </fieldset>
               <Field id="jn-start" label="Start month" icon={<CalendarOutline18 />} tone="light">
-                <select id="jn-start" value={start} onChange={(e) => setStart(e.target.value)} className="h-full w-full min-w-0 cursor-pointer bg-transparent text-base text-ink outline-none">
+                <select id="jn-start" value={start} onChange={(e) => setStart(e.target.value)} className={select}>
                   {months.map((m) => (
                     <option key={m}>{m}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field id="jn-program" label="Program (optional)" icon={<BallTennisOutline18 />} tone="light">
+                <select id="jn-program" value={program} onChange={(e) => setProgram(e.target.value)} className={select}>
+                  <option value="">Not sure yet</option>
+                  {programs.map((x) => (
+                    <option key={x.slug}>{x.title}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field id="jn-coach" label="Coach (optional)" icon={<UserOutline18 />} tone="light">
+                <select id="jn-coach" value={coach} onChange={(e) => setCoach(e.target.value)} className={select}>
+                  <option value="">No preference</option>
+                  {coaches.map((x) => (
+                    <option key={x.slug}>{x.name}</option>
                   ))}
                 </select>
               </Field>

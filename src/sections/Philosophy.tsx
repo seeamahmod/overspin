@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { img, programs, focusStyle } from "../data/site";
 import { useRail, RailArrows } from "../components/rail";
 import { ArrowCircle, Eyebrow, Heading, TLink } from "../components/ui";
@@ -69,47 +70,64 @@ export function Philosophy() {
 /* 04 · Programs                                                       */
 /* ------------------------------------------------------------------ */
 
-export function ProgramCards() {
+/** Heading row and program cards. Desktop arrows sit in the heading row, phone and tablet arrows below the cards. */
+export function ProgramRail({ heading, intro }: { heading: ReactNode; intro?: string }) {
   const rail = useRail<HTMLDivElement>();
   return (
-    <div className="flex flex-col gap-6">
-      <div
-        ref={rail.ref}
-        className="no-bar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0"
-        data-stagger="0.12"
-      >
-        {programs.map((p) => (
-          <TLink
-            key={p.slug}
-            to={`/programs#${p.slug}`}
-            data-cursor="Explore"
-            className="group relative flex h-[480px] w-[82%] max-w-[420px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] p-6 sm:w-[60%] md:h-[520px] md:w-[46%] lg:h-[560px] lg:w-auto lg:max-w-none"
-          >
-            {/* [parallax 0.95] Program card */}
-            <div className="absolute inset-0 -z-0 overflow-hidden" data-parallax-img="0.95" aria-hidden="true">
-              <img src={p.image} style={focusStyle(p.image)} alt="" loading="lazy" decoding="async" className="zoom-img absolute inset-0 size-full object-cover" data-parallax-target />
-            </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(5,20,15,0)] to-[rgba(5,20,15,0.82)]" />
-
-            <div className="relative flex items-center justify-between">
-              <span className="rounded-full border-2 border-white/24 bg-white/16 px-3.5 py-2 text-sm leading-5 font-medium text-white backdrop-blur-[8px]">
-                {p.tag}
-              </span>
-              <span className="text-sm leading-5 font-medium text-white/72">{p.n}</span>
-            </div>
-            <div className="relative flex flex-col gap-4">
-              <h3 className="font-display text-[36px] leading-[52px] text-white uppercase lg:text-[40px]">{p.title}</h3>
-              <p className="leading-6 text-white/80">{p.meta}</p>
-              <div className="flex items-center justify-between border-t-2 border-white/24 pt-4">
-                <span className="font-semibold text-lime">{p.price}</span>
-                <ArrowCircle size={44} className="bg-white text-ink transition-colors duration-500 group-hover:bg-lime" />
-              </div>
-            </div>
-          </TLink>
-        ))}
+    <div className="flex flex-col gap-12 lg:gap-16">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 lg:w-[707px]">{heading}</div>
+        <div className="flex flex-col gap-6 lg:max-w-[380px]">
+          {intro && (
+            <p className="max-w-[380px] leading-[26px] text-muted" data-reveal data-delay="0.2">
+              {intro}
+            </p>
+          )}
+          <div className="hidden lg:block">
+            <RailArrows {...rail} label="program" />
+          </div>
+        </div>
       </div>
-      <div className="lg:hidden">
-        <RailArrows {...rail} label="program" />
+      <div className="flex flex-col gap-6">
+        {/* The 6px inset on desktop keeps the focus ring visible inside the scroller. */}
+        <div
+          ref={rail.ref}
+          className="no-bar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:-mx-8 md:scroll-px-8 md:px-8 lg:-m-1.5 lg:scroll-px-1.5 lg:gap-6 lg:p-1.5"
+          data-stagger="0.12"
+        >
+          {programs.map((p) => (
+            <TLink
+              key={p.slug}
+              to={`/programs#${p.slug}`}
+              data-cursor="Explore"
+              className="group relative flex h-[480px] w-[82%] max-w-[420px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] p-6 sm:w-[60%] md:h-[520px] md:w-[46%] lg:h-[560px] lg:w-[calc((100%-48px)/3)] lg:max-w-none"
+            >
+              {/* [parallax 0.95] Program card */}
+              <div className="absolute inset-0 -z-0 overflow-hidden" data-parallax-img="0.95" aria-hidden="true">
+                <img src={p.image} style={focusStyle(p.image)} alt="" loading="lazy" decoding="async" className="zoom-img absolute inset-0 size-full object-cover" data-parallax-target />
+              </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(5,20,15,0)] to-[rgba(5,20,15,0.82)]" />
+
+              <div className="relative flex items-center justify-between">
+                <span className="rounded-full border-2 border-white/24 bg-white/16 px-3.5 py-2 text-sm leading-5 font-medium text-white backdrop-blur-[8px]">
+                  {p.tag}
+                </span>
+                <span className="text-sm leading-5 font-medium text-white/72">{p.n}</span>
+              </div>
+              <div className="relative flex flex-col gap-4">
+                <h3 className="font-display text-[36px] leading-[52px] text-white uppercase lg:text-[40px]">{p.title}</h3>
+                <p className="leading-6 text-white/80">{p.meta}</p>
+                <div className="flex items-center justify-between border-t-2 border-white/24 pt-4">
+                  <span className="font-semibold text-lime">{p.price}</span>
+                  <ArrowCircle size={44} className="bg-white text-ink transition-colors duration-500 group-hover:bg-lime" />
+                </div>
+              </div>
+            </TLink>
+          ))}
+        </div>
+        <div className="lg:hidden">
+          <RailArrows {...rail} label="program" />
+        </div>
       </div>
     </div>
   );
@@ -118,18 +136,16 @@ export function ProgramCards() {
 export function Programs() {
   return (
     <section className="section-y bg-white">
-      <div className="wrap flex flex-col gap-12 lg:gap-16">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-5 lg:w-[707px]">
-            <Eyebrow>Programs</Eyebrow>
-            <Heading lead="Tennis lessons in Valencia" accent="for every level" />
-          </div>
-          <p className="max-w-[380px] leading-[26px] text-muted" data-reveal data-delay="0.2">
-            From a six-year-old’s first forehand to a junior chasing an ITF ranking — choose a track, and we’ll match you with the right coach
-            and court time.
-          </p>
-        </div>
-        <ProgramCards />
+      <div className="wrap">
+        <ProgramRail
+          heading={
+            <>
+              <Eyebrow>Programs</Eyebrow>
+              <Heading lead="Tennis lessons in Valencia" accent="for every level" />
+            </>
+          }
+          intro="From a six-year-old’s first forehand to a junior chasing an ITF ranking — choose a track, and we’ll match you with the right coach and court time."
+        />
       </div>
     </section>
   );

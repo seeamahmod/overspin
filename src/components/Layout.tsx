@@ -246,7 +246,7 @@ function CtaFooter() {
             alt="Tennis player at the net on a green court"
             loading="lazy"
             decoding="async"
-            className="pointer-events-none absolute inset-0 size-full object-cover object-[50%_40%]"
+            className="pointer-events-none absolute inset-0 size-full object-cover object-[50%_0%]"
             data-parallax-target
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-deep/85 via-deep/60 to-deep/30 lg:from-deep/40 lg:via-transparent lg:to-transparent" />

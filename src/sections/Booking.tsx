@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { coaches, faqs, img, site } from "../data/site";
-import { CalendarOutline18, CheckOutline18, ClockOutline18, GridOutline18, MapPinOutline18, PhoneOutline18, UserOutline18 } from "../components/icons";
+import { coaches, faqs, img, programs, site } from "../data/site";
+import { BallTennisOutline18, CalendarOutline18, CheckOutline18, ClockOutline18, GridOutline18, MapPinOutline18, PhoneOutline18, UserOutline18 } from "../components/icons";
 import { ContactFields, Field, useContact } from "../components/ContactFields";
 import { Wave } from "../components/rail";
 import { Button, Eyebrow, Heading } from "../components/ui";
@@ -30,6 +30,7 @@ const surfaces = ["Red clay", "Hard court"] as const;
 const isBooked = (day: number, surface: number, t: number) => (day * 7 + surface * 3 + t * 5) % 4 === 1 || (day === 2 && surface === 0 && (t === 1 || t === 3 || t === 6));
 
 const label = "t-eyebrow flex items-center gap-2.5 text-mist";
+const select = "h-full w-full min-w-0 cursor-pointer truncate bg-transparent text-base text-white outline-none [&>option]:text-ink";
 
 export function BookingWidget() {
   const [params] = useSearchParams();
@@ -37,6 +38,7 @@ export function BookingWidget() {
   const [surface, setSurface] = useState(0);
   const [time, setTime] = useState<number | null>(5);
   const [coach, setCoach] = useState(() => (coaches.some((c) => c.slug === params.get("coach")) ? params.get("coach")! : ""));
+  const [program, setProgram] = useState(() => (programs.some((p) => p.slug === params.get("program")) ? params.get("program")! : ""));
   const [sent, setSent] = useState<null | { name: string; email: string; phone: string; summary: string }>(null);
   const contact = useContact();
 
@@ -45,7 +47,8 @@ export function BookingWidget() {
   const chosen = time !== null && !booked[time] ? time : null;
   const court = surface === 0 ? `Clay court ${((day + (chosen ?? 0)) % 6) + 1}` : `Hard court ${((day + (chosen ?? 0)) % 2) + 1}`;
   const coachName = coaches.find((c) => c.slug === coach)?.name;
-  const summary = `${days[day].d} ${days[day].n} ${days[day].m} ·${chosen !== null ? times[chosen] : "pick a time"} · ${court}${coachName ? ` · with ${coachName}` : ""}`;
+  const programName = programs.find((p) => p.slug === program)?.title;
+  const summary = `${days[day].d} ${days[day].n} ${days[day].m} ·${chosen !== null ? times[chosen] : "pick a time"} · ${court}${programName ? ` · ${programName}` : ""}${coachName ? ` · with ${coachName}` : ""}`;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -171,21 +174,28 @@ export function BookingWidget() {
           <UserOutline18 width={20} height={20} className="text-lime" /> Your details
         </legend>
         <ContactFields c={contact} idPrefix="bk" />
-        <Field id="bk-coach" label="Coach (optional)" icon={<UserOutline18 />}>
-          <select
-            id="bk-coach"
-            value={coach}
-            onChange={(e) => setCoach(e.target.value)}
-            className="h-full w-full min-w-0 cursor-pointer bg-transparent text-base text-white outline-none [&>option]:text-ink"
-          >
-            <option value="">No coach — court only</option>
-            {coaches.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                Lesson with {c.name} · {c.rates[0].price}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="bk-program" label="Program (optional)" icon={<BallTennisOutline18 />}>
+            <select id="bk-program" value={program} onChange={(e) => setProgram(e.target.value)} className={select}>
+              <option value="">No program, just a court</option>
+              {programs.map((p) => (
+                <option key={p.slug} value={p.slug}>
+                  {p.title} · {p.tag}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field id="bk-coach" label="Coach (optional)" icon={<UserOutline18 />}>
+            <select id="bk-coach" value={coach} onChange={(e) => setCoach(e.target.value)} className={select}>
+              <option value="">No coach — court only</option>
+              {coaches.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  Lesson with {c.name} · {c.rates[0].price}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
         <p className="text-sm leading-5 text-mist">We only use these to confirm your booking and reach you if anything changes.</p>
       </fieldset>
 

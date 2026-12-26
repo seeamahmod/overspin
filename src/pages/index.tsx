@@ -5,7 +5,7 @@ import { PageHero } from "../components/PageHero";
 import { Button, Eyebrow, Heading, TLink } from "../components/ui";
 import { ArrowUpRightOutline18, CheckOutline18, ClockOutline18, MinusOutline18 } from "../components/icons";
 import { Hero, Marquee } from "../sections/Hero";
-import { Philosophy, Programs, ProgramCards } from "../sections/Philosophy";
+import { Philosophy, Programs, ProgramRail } from "../sections/Philosophy";
 import { Courts, Method } from "../sections/Method";
 import { CoachRail, Coaches, CoachSpotlight, Membership, Plans, Stories } from "../sections/Coaches";
 import { Booking, Faq } from "../sections/Booking";
@@ -60,21 +60,24 @@ export function ProgramsPage() {
         eyebrow="Programs"
         title="Tennis lessons for"
         accent="every level"
-        intro="Three tracks, one method. Every player starts with an on-court assessment, then trains in small groups matched by level — not just age."
+        intro="Eight tracks, one method. Every player starts with an on-court assessment, then trains one to one or in small groups matched by level — not just age."
         image={programs[2].image}
-        position="50% 35%"
+        position="50% 50%"
       >
         <Button to="/book">Book an assessment</Button>
       </PageHero>
       <Marquee />
 
       <section className="section-y bg-white">
-        <div className="wrap flex flex-col gap-12 lg:gap-16">
-          <div className="flex flex-col gap-5 lg:w-[760px]">
-            <Eyebrow>Choose your track</Eyebrow>
-            <Heading lead="Three programs," accent="one way of training" />
-          </div>
-          <ProgramCards />
+        <div className="wrap">
+          <ProgramRail
+            heading={
+              <>
+                <Eyebrow>Choose your track</Eyebrow>
+                <Heading lead="Eight programs," accent="one way of training" />
+              </>
+            }
+          />
         </div>
       </section>
 
@@ -90,7 +93,7 @@ export function ProgramsPage() {
               </div>
               <div className="flex flex-1 flex-col items-start gap-6">
                 <span className="t-eyebrow text-forest" data-reveal>
-                  {p.n} / 03
+                  {p.n} / {String(programs.length).padStart(2, "0")}
                 </span>
                 <h2 className="t-h2 text-ink" data-split>
                   {p.title}
@@ -108,7 +111,7 @@ export function ProgramsPage() {
                 </ul>
                 <div className="flex flex-wrap items-center gap-6 pt-2" data-reveal>
                   <span className="font-display text-[32px] leading-10 text-forest uppercase">{p.price}</span>
-                  <Button to="/book" variant="dark">
+                  <Button to={`/book?program=${p.slug}`} variant="dark">
                     Start with a free lesson
                   </Button>
                 </div>
@@ -138,7 +141,6 @@ export function CoachesPage() {
         accent="full-time coaches"
         intro="Every Overspin coach is RPT or PTR certified, filmed and reviewed every term, and coaches in at least two languages."
         image={coaches[3].image}
-        position="50% 30%"
       >
         <Button to="/book">Book a private lesson</Button>
       </PageHero>
@@ -232,7 +234,6 @@ export function MembershipPage() {
         accent="built in"
         intro="Three plans, no joining fee and a free first lesson. Switch or pause any month from the members app."
         image={img.practice}
-        position="50% 40%"
       >
         <Button to="/book">Try a free lesson first</Button>
       </PageHero>
@@ -344,14 +345,21 @@ export function JournalPage() {
   );
 }
 
+const defaultBody = [
+  "Every session at Overspin starts with something we can measure. That might be a serve percentage, a footwork split time or simply how many balls you can keep in play crosscourt. We write it down, we film it, and we come back to it eight weeks later.",
+  "The drills themselves are rarely new. What changes is how precisely they’re chosen. A player who misses long under pressure doesn’t need more forehands — they need more forehands at match tempo, with a target, after they’ve already moved.",
+  "If you want to try it, book a free assessment. You’ll leave with one number, one goal and one drill to take to your next hit.",
+];
+
 export function ArticlePage() {
   const { slug } = useParams();
   const a = journal.find((j) => j.slug === slug);
   if (!a) return <NotFound />;
-  const more = journal.filter((j) => j.slug !== slug).slice(0, 3);
+  const at = journal.indexOf(a);
+  const more = [1, 2, 3].map((n) => journal[(at + n) % journal.length]);
   return (
     <>
-      <PageHero eyebrow="Journal" title={a.title} intro={`${a.tag} · ${a.date} · ${a.read} read`} image={a.image} />
+      <PageHero eyebrow="Journal" title={a.title} intro={`${a.tag} · ${a.date} · ${a.read} read`} image={a.banner?.image ?? a.image} position={a.banner?.position} />
       <article className="section-y bg-white">
         <div className="wrap flex flex-col gap-8 lg:flex-row lg:gap-20">
           <aside className="flex flex-col gap-3 lg:w-[280px] lg:shrink-0" data-reveal>
@@ -362,17 +370,11 @@ export function ArticlePage() {
             <p className="t-statement" data-split="scrub">
               {a.excerpt}
             </p>
-            <p data-reveal>
-              Every session at Overspin starts with something we can measure. That might be a serve percentage, a footwork split time or simply
-              how many balls you can keep in play crosscourt. We write it down, we film it, and we come back to it eight weeks later.
-            </p>
-            <p data-reveal>
-              The drills themselves are rarely new. What changes is how precisely they’re chosen. A player who misses long under pressure
-              doesn’t need more forehands — they need more forehands at match tempo, with a target, after they’ve already moved.
-            </p>
-            <p data-reveal>
-              If you want to try it, book a free assessment. You’ll leave with one number, one goal and one drill to take to your next hit.
-            </p>
+            {(a.body ?? defaultBody).map((p) => (
+              <p key={p} data-reveal>
+                {p}
+              </p>
+            ))}
             <div data-reveal>
               <Button to="/book">Book a free assessment</Button>
             </div>
@@ -411,7 +413,7 @@ export function BookPage() {
         accent="in under a minute"
         intro="Members book fourteen days ahead, guests seven. Rackets and balls are free with every booking."
         image={img.bookingRacket}
-        position="50% 60%"
+        position="50% 66%"
       />
       <Booking />
       <Faq />
