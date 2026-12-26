@@ -82,6 +82,15 @@ function setupParallaxImages(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>("[data-parallax-img]").forEach((frame) => {
     const img = frame.querySelector<HTMLElement>("[data-parallax-target]") ?? frame.querySelector("img");
     if (!img) return;
+    // A photo that hangs from its top edge shows a head there: it zooms gently instead of drifting, so the head is never cut.
+    if (parseFloat(getComputedStyle(img).objectPosition.split(" ")[1]) <= 25) {
+      gsap.fromTo(
+        img,
+        { scale: 1.08, transformOrigin: "50% 0%" },
+        { scale: 1, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom center", scrub: true, invalidateOnRefresh: true } },
+      );
+      return;
+    }
     const speed = num(frame.dataset.parallaxImg, 0.9);
     const travel = () => Math.round((1 - speed) * frame.offsetHeight * 0.8);
     const apply = () => {

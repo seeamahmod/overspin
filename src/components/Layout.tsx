@@ -197,7 +197,7 @@ function Newsletter() {
       </div>
       <p className="min-h-5 pl-6 text-sm text-mist" role="status" aria-live="polite">
         {state === "error" && "Please enter a valid email address."}
-        {state === "done" && "You’re on the list — first court notes land next month."}
+        {state === "done" && "Thank you. This is a concept website, so nothing was sent."}
       </p>
     </form>
   );
@@ -307,8 +307,8 @@ function CtaFooter() {
 
           <div className="flex flex-col-reverse items-start gap-6 md:flex-row md:items-center md:justify-between">
             <p className="text-sm leading-5 text-mist">
-              © 2026 Overspin Tennis Club S.L. · <a className="u-link" href="#privacy">Privacy</a> ·{" "}
-              <a className="u-link" href="#cookies">Cookies</a> · Designed and developed by Seeam Ahmod
+              © 2026 Overspin Tennis Club S.L. · <TLink className="u-link" to="/privacy">Privacy</TLink> ·{" "}
+              <TLink className="u-link" to="/cookies">Cookies</TLink> · Designed and developed by Seeam Ahmod
             </p>
             <div className="flex gap-2">
               {socials.map(({ label, Icon, href }) => (
@@ -383,12 +383,12 @@ function Preloader() {
         </div>
       </div>
       <div className="flex items-end justify-between gap-6">
-        <div className="overflow-hidden">
+        <div className="min-w-0 overflow-hidden">
           <p className="t-eyebrow text-mist" data-pre>
             Tennis academy & club · Valencia
           </p>
         </div>
-        <div className="overflow-hidden">
+        <div className="shrink-0 overflow-hidden">
           <span ref={countRef} data-pre className="block font-display text-[clamp(96px,18vw,240px)] leading-[0.85] text-lime tabular-nums">
             000
           </span>
@@ -448,6 +448,8 @@ const titles: Record<string, string> = {
   "/membership": "Overspin | Membership",
   "/journal": "Overspin | Journal",
   "/book": "Overspin | Book a court",
+  "/privacy": "Overspin | Privacy",
+  "/cookies": "Overspin | Cookies",
 };
 
 export function Layout() {

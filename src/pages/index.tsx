@@ -421,6 +421,37 @@ export function BookPage() {
   );
 }
 
+const legal = {
+  privacy: {
+    title: "Privacy.",
+    text: [
+      "Overspin is a concept website for a tennis club that does not exist.",
+      "What you type into the booking, membership and newsletter forms stays in this browser tab. It is not sent or saved, and it is gone when you reload the page.",
+      "There is no analytics and no advertising. The company that hosts the website may keep short technical logs, such as IP addresses, to keep it running and safe.",
+    ],
+  },
+  cookies: {
+    title: "No cookies.",
+    text: ["This website sets no cookies and stores nothing in your browser, so there is no banner to click away.", "The fonts and photos come from this website too, not from other companies."],
+  },
+};
+
+export function LegalPage({ page }: { page: keyof typeof legal }) {
+  return (
+    <section className="flex min-h-[80svh] items-center bg-deep pt-36 pb-24">
+      <div className="wrap flex flex-col items-start gap-8">
+        <h1 className="t-h2 text-white">{legal[page].title}</h1>
+        {legal[page].text.map((t) => (
+          <p key={t} className="max-w-[640px] text-lg leading-7 text-mist">
+            {t}
+          </p>
+        ))}
+        <Button to="/">Back to home</Button>
+      </div>
+    </section>
+  );
+}
+
 export function NotFound() {
   return (
     <section className="flex min-h-[90svh] items-center bg-deep pt-28">

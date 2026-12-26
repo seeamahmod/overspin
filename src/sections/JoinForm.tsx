@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { coaches, plans, programs, site } from "../data/site";
+import { coaches, plans, programs } from "../data/site";
 import { BallTennisOutline18, CalendarOutline18, CheckOutline18, UserOutline18 } from "../components/icons";
 import { ContactFields, Field, useContact } from "../components/ContactFields";
 import { Button, Eyebrow, Heading } from "../components/ui";
@@ -67,8 +67,8 @@ export function JoinForm() {
               {coach && ` · with ${coach}`}
             </p>
             <p className="max-w-[520px] leading-[26px] text-mist">
-              We’ve sent the details to <span className="text-white">{done.email}</span>. The front desk will call you within the hour to book your free
-              first lesson — or call us now on {site.phone}.
+              Overspin is a concept website, so no membership was started and nothing was sent. At a real club, the details would now go to{" "}
+              <span className="text-white">{done.email}</span>.
             </p>
             <Button
               onClick={() => {

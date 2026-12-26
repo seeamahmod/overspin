@@ -76,8 +76,8 @@ export function BookingWidget() {
           <p className="text-lg leading-7 font-semibold text-lime">{sent.summary}</p>
         </div>
         <p className="max-w-[560px] leading-[26px] text-mist">
-          We’re holding the slot for 15 minutes. A confirmation is on its way to <span className="text-white">{sent.email}</span>, and we’ll text{" "}
-          <span className="text-white">{sent.phone}</span> if anything changes.
+          Overspin is a concept website, so no court was booked and nothing was sent. At a real club, the confirmation would now go to{" "}
+          <span className="text-white">{sent.email}</span>.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button onClick={again}>Book another slot</Button>
